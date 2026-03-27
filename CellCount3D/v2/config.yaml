@@ -1,0 +1,60 @@
+
+
+# 圖片儲存路徑
+storage:
+  image_root: "MCAOIPic"          # \\IP\{這個}\ 的共享資料夾名稱
+  aoi_suffix: "_DispensingAOI"      # 工單資料夾後綴
+  focus_subdir: "Focus"             # 圖片所在的子資料夾名稱
+  smb_mount_point: "/mnt/MCAOIPic"   # Linux SMB 掛載點（mount.cifs 掛到這裡）
+
+# 模型權重路徑
+model:
+  rfdetr_path: "segmentation_model.pth"
+  efficientnet_path: "embedding_model_256.pth"  # EmbeddingExtractor 權重
+  efficientnet_embedding_dim: 256
+
+
+# 計數參數
+counting:
+  small_roi: "240,244,2100,1560"    # is_resident_track 判斷用的小 ROI (x,y,w,h)
+  min_track_frames: 3               # 少於此幀數的 track 直接排除
+  split_threshold: 25               # bbox 邊長超過此值時拆分（單位：px）
+  focus_metric: "laplacian"         # 最佳對焦幀選擇依據: laplacian / tenengrad
+  cell_multiplier: 3772.25          # track 數量轉換為細胞數的倍數
+
+# 追蹤器參數（對應 cell_tracker_full_v2.py 的所有 argparse）
+tracker:
+  conf_threshold: 0.2
+  crop_region: "160,164,2260,1720"   # x,y,w,h
+  tile_size: 640
+  overlap: 100
+  merge_method: "overlap"            # overlap / greedy / nms
+  merge_iou_threshold: 0.5
+  merge_dist_threshold: 30
+  match_score_threshold: 62
+  min_distance_score: 45
+  min_appearance_score: 50
+  max_missing_frames: 3
+  search_radius: 80
+  stationary_threshold: 4
+  skip_split: false
+  split_min_track_frames: 10
+  split_min_segment_frames: 8
+  split_peak_prominence: 0.15
+  split_cs_confirm: 2
+  skip_2d_viz: false                 # API 環境不產生可視化
+
+# 輸出路徑
+output:
+  base_dir: "./outputs"              # 每個任務建子資料夾 {base_dir}/{JobTicketGUID}/
+  log_dir: "./logs"
+  log_file: "app.log"
+  records_db: "./records.db"         # SQLite 執行紀錄
+
+# API 設定
+api:
+  host: "0.0.0.0"
+  port: 5091
+  max_concurrent_tasks: 1            # 同時最多幾個追蹤任務（GPU 記憶體考量）
+  version: "2.2.1"            
+  forward_url: "http://127.0.0.1:5092/query"

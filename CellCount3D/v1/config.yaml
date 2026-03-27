@@ -1,0 +1,50 @@
+# 圖片儲存路徑
+storage:
+  image_root: "MCAOIPic"
+  aoi_suffix: "_DispensingAOI"
+  focus_subdir: "Focus"
+  smb_mount_point: "/mnt/MCAOIPic"
+
+# 模型權重路徑
+model:
+  rfdetr_path: "segmentation_model.pth"
+  efficientnet_path: "embedding_model_256.pth"
+  efficientnet_embedding_dim: 256
+
+# 計數參數
+counting:
+  small_roi: "240,244,2100,1560"
+  min_track_frames: 3
+  split_threshold: 25
+  focus_metric: "laplacian"
+  cell_multiplier: 3772.25
+  viability_threshold: 15.0  # 中心-周圍亮度差閾值，超過此值判定為白色細胞
+
+# 追蹤器參數
+tracker:
+  conf_threshold: 0.2
+  crop_region: "160,164,2260,1720"
+  tile_size: 640
+  overlap: 100
+  merge_method: "overlap"
+  merge_iou_threshold: 0.5
+  merge_dist_threshold: 30
+  match_score_threshold: 62
+  min_distance_score: 45
+  min_appearance_score: 50
+  max_missing_frames: 3
+  search_radius: 80
+  stationary_threshold: 4
+  skip_split: false
+  split_min_track_frames: 10
+  split_min_segment_frames: 8
+  split_peak_prominence: 0.15
+  split_cs_confirm: 2
+  skip_2d_viz: false
+
+# 輸出路徑
+output:
+  base_dir: "./outputs"
+  log_dir: "./logs"
+  log_file: "app.log"
+  records_db: "./records.db"
